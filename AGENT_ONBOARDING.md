@@ -47,6 +47,14 @@ Never:
 - restart DSH yourself;
 - invent results. If something fails, report the real command, error code and fix.
 
+## Network access (mainland China)
+
+The user probably cannot reach GitHub or any overseas host. Handle it as described here — it is not a task to hand back to the user:
+
+- **Do not fetch documents from GitHub**: `raw.githubusercontent.com` and `github.com` usually time out. When you need setup content, use the `README.zh.md` shipped inside the installed plugin package (desktop on Windows: `%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-increasing-my-english\README.zh.md`; read the copy in the plugin directory when the user can tell you where it is) and the panel's **Environment check** card. This file (`AGENT_ONBOARDING.md`) is not published with the npm package, so failing to read it is expected — do not stop, and do not send the user off to fix their network for it.
+- **Installing the plugin**: the user opens sidebar → **Plugins** → **Add plugin** and enters `dsh-increasing-my-english`. The plugin page probes `registry.npmjs.org` against `registry.npmmirror.com` and picks the faster one; npmmirror can lag 5–10 minutes behind a fresh release, so "not found" right after a release just means retry in a few minutes. Do not suggest third-party mirrors, hosts-file edits or hand-editing the plugin manifest.
+- **Bailian CLI and other npm installs**: use the Bailian China-site docs/installer (<https://bailian.console.aliyun.com/cli>), and add `--registry=https://registry.npmmirror.com` for npm installs (as in Step 3a). Do not suggest proxies or VPNs.
+
 ## Step 1 — Check the plugin tools
 
 Look for `english_transcribe` and `english_vocab` in your toolset.
@@ -56,6 +64,8 @@ Look for `english_transcribe` and `english_vocab` in your toolset.
   1. In DSH, open the sidebar → **Plugins** → **Add plugin**.
   2. Enter `dsh-increasing-my-english`, install it and enable it.
   3. If the plugin page asks for a restart, or the tools still do not appear in this conversation, start a new conversation and send the setup prompt again.
+
+  Registry and restricted-network handling are covered in **Network access** above; only the user can install the plugin on the Plugins page, so never edit the DSH profile or the plugin manifest yourself.
 
   Then continue with Steps 2–4; they do not need the plugin. Skip Step 5 and say so in the report.
 

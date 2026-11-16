@@ -47,6 +47,14 @@
 - 自己重启 DSH；
 - 编造结果。失败就给真实命令、错误码和修法。
 
+## 网络环境（中国大陆）
+
+用户很可能连不上 GitHub 或任何境外站点，按下面处理；不要把这个网络问题当成用户的待办事项：
+
+- **不要抓 GitHub 上的文档**：`raw.githubusercontent.com` / `github.com` 大概率超时。需要引导内容时，用插件安装目录里自带的 `README.zh.md`（Windows 桌面版：`%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-increasing-my-english\README.zh.md`；用户能说清插件目录时直接读那里的）和面板里的「环境自检」卡。本文件（`AGENT_ONBOARDING.zh.md`）不随 npm 包发布，读不到是正常的，不要因此停下，也不要让用户为了拿这份文件去折腾网络。
+- **插件安装**：让用户在侧栏「插件」→「添加插件」输入 `dsh-increasing-my-english`。插件页会自己在 `registry.npmjs.org` 与 `registry.npmmirror.com` 之间探测更快的源；npmmirror 对新发布的包有 5–10 分钟同步延迟，刚发布就「找不到」时让用户等几分钟再试。不要建议第三方镜像、改 Hosts 或手动改插件 manifest。
+- **百炼 CLI 与其它 npm 安装**：百炼 CLI 走中国站官方文档/脚本（<https://bailian.console.aliyun.com/cli>），npm 安装带 `--registry=https://registry.npmmirror.com`（第 3a 步已给）。不要建议挂代理或翻墙。
+
 ## 第 1 步 — 检查插件工具
 
 看工具列表里有没有 `english_transcribe` 和 `english_vocab`。
@@ -56,6 +64,8 @@
   1. 在 DSH 里打开侧栏 →「插件」→「添加插件」；
   2. 输入 `dsh-increasing-my-english`，安装并启用；
   3. 如果插件页要求重启，或这个对话里仍没有工具，新开一个对话重发设置提示词。
+
+  安装源与受限网络的处理见上一节「网络环境」；插件只能由用户在插件页安装，你不要手动改 DSH profile 或插件 manifest。
 
   然后继续第 2–4 步（这些不需要插件）。跳过第 5 步，并在回报里说明。
 

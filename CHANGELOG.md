@@ -5,6 +5,12 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **面向国内网络的 Agent 设置提示词**：README 开头的提示词不再指向 `raw.githubusercontent.com` 上的 `AGENT_ONBOARDING.*`（大陆网络通常打不开，这两个文件也不随 npm 包发布），改为让助手按插件包自带的 `README.zh.md` 与面板「环境自检」执行；插件安装固定为在「插件」页输入包名（插件页会自己在 npm 官方源与 npmmirror 之间选更快的源）。`AGENT_ONBOARDING.zh.md` / `AGENT_ONBOARDING.md` 增加「网络环境 / Network access」一节，写明不要抓 GitHub、npmmirror 对新包有 5–10 分钟延迟、百炼 CLI 走中国站；中英文 README 的「国内网络 / Mainland China network」表同步说明。
+
 ## [0.2.1] - 2026-11-13
 
 ### Added

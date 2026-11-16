@@ -12,17 +12,20 @@
 
 ## 让 Agent 带你跑起来（推荐）
 
-把下面这段话原样粘贴到一个新的 DSH 对话里发送（工作区选你想放英语材料的文件夹）。助手会读[详细引导](https://github.com/LeeKai233/dsh-increasing-my-english/blob/main/AGENT_ONBOARDING.zh.md)，做完不需要你动手的部分，最后只回你：它做了什么、只剩什么要你做、现在 10 分钟读哪一段。
+把下面这段话原样粘贴到一个新的 DSH 对话里发送（工作区选你想放英语材料的文件夹）。这段提示词专门照顾**连不上境外网络**的情况：助手不会去抓 GitHub 上的引导文件，而是按插件包自带的 `README.zh.md` 和面板里的「环境自检」卡来做；它做完不需要你动手的部分，最后只回你：它做了什么、只剩什么要你做、现在 10 分钟读哪一段。
 
 ```text
-你是我在 DSH 里的英语精读搭子。先读详细引导
-https://raw.githubusercontent.com/LeeKai233/dsh-increasing-my-english/main/AGENT_ONBOARDING.zh.md （如果当前仓库里有
-AGENT_ONBOARDING.zh.md，就直接读本地文件），然后照它执行。不需要我动手的你全做；必须我动手时才停。
+你是我在 DSH 里的英语精读搭子。我这边连不上 GitHub，别去访问 raw.githubusercontent.com 之类的境外地址：
+装插件就在侧栏「插件」→「添加插件」输入 dsh-increasing-my-english（插件页会自动在 npm 官方源和
+registry.npmmirror.com 之间挑更快的那个；装不动就显式换国内源），装好并启用后（需要重启 DSH 就提醒我重启）
+确认 english_transcribe 与 english_vocab 两个工具出现。其余步骤照插件安装目录里自带的 README.zh.md（Windows 桌面版：
+%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-increasing-my-english\README.zh.md）和面板里的
+「环境自检」卡走。不需要我动手的你全做；必须我动手时才停。
 最后只回三段：你完成了什么、只有我能做什么（写清点哪里）、现在 10 分钟读哪一段。
-不要删改我的数据，除了百炼 ASR 和插件查词别外传，不要回显凭据。读不到引导就让我把文件挂载给你。
+不要删改我的数据，除了百炼 ASR 和插件查词别外传，不要回显凭据。
 ```
 
-想自己动手？下面的「三步用起来」就是同一套步骤。
+想自己动手？下面的「三步用起来」就是同一套步骤。仓库里的[详细引导](https://github.com/LeeKai233/dsh-increasing-my-english/blob/main/AGENT_ONBOARDING.zh.md)是给能连 GitHub 的人看的补充材料（它不随 npm 包发布，国内网络通常打不开，装插件用不到它）。
 
 ## 三步用起来
 
@@ -113,7 +116,7 @@ bl auth login --console
 | 安装 DSH 插件 | 插件页会自动在 `registry.npmjs.org` 与 `registry.npmmirror.com` 之间挑更快的源。新发布的包在 npmmirror 首次同步可能有 5–10 分钟延迟；刚发布就提示找不到时，等几分钟再装即可。 |
 | 百炼 CLI `bl` | 用百炼中国站的官方安装文档/脚本（<https://bailian.console.aliyun.com/cli>），不要走第三方镜像。 |
 | poppler（PDF 导入） | 推荐 `winget install -e --id oschwartz10612.Poppler`；已经装过 poppler 的，可以用环境变量 `DSH_ENGLISH_PDFTOPPM` / `DSH_ENGLISH_PDFTOTEXT` 指向已有的 `pdftoppm.exe` / `pdftotext.exe`。 |
-| GitHub | 只有开发者需要用（源码、Issues、Release 说明）；普通用户装插件与登录 CLI 都不依赖直连 GitHub。 |
+| GitHub | 只有开发者需要用（源码、Issues、Release 说明）；普通用户装插件与登录 CLI 都不依赖直连 GitHub。开头的设置提示词也不抓 GitHub 上的引导文件，读的是插件包自带的 `README.zh.md` 与面板「环境自检」，在国内网络可以整段跑通。 |
 
 ## 功能
 

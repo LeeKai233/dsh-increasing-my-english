@@ -12,19 +12,23 @@ Requires DSH **>= 0.2.0** (web UI: the desktop app or `dsh web`). Transcription 
 
 ## Let an agent set it up (recommended)
 
-Copy this paragraph into a new DSH conversation opened in the folder where you want your English material to live. The agent reads the [detailed setup guide](https://github.com/LeeKai233/dsh-increasing-my-english/blob/main/AGENT_ONBOARDING.md), does everything that does not need your hands, and replies with what is left for you and a 10-minute reading task.
+Copy this paragraph into a new DSH conversation opened in the folder where you want your English material to live. The prompt is written for **networks that cannot reach overseas sites**: the agent does not fetch a guide from GitHub, it works from the `README.zh.md` shipped inside the installed package plus the panel's **Environment check** card, does everything that does not need your hands, and replies with what is left for you and a 10-minute reading task.
 
 ```text
-You're my English intensive-reading setup partner inside DSH. Read the detailed guide at
-https://raw.githubusercontent.com/LeeKai233/dsh-increasing-my-english/main/AGENT_ONBOARDING.md — or
-AGENT_ONBOARDING.md in this repository if it is mounted here — and follow it. Do everything that does not need my hands; stop
-only for clicks, logins, a restart, or approvals. Then reply with three short sections: what you finished,
-what only I can do (with the exact place to click), and one 10-minute reading task to start with. Do not delete or rewrite my
-data, do not send content anywhere except the Bailian ASR call and the plugin's own lookup, and never
-echo credentials. If you cannot read the guide, ask me to attach it.
+You're my English intensive-reading setup partner inside DSH. My network cannot reach GitHub, so do not fetch
+raw.githubusercontent.com or any other blocked host: install the plugin from the sidebar → Plugins → Add plugin
+by entering dsh-increasing-my-english (the plugin page probes the npm registry and registry.npmmirror.com and
+picks the faster one; switch the registry explicitly if that fails), then once it is installed and enabled
+(ask me to restart DSH if a restart is needed) confirm the english_transcribe and english_vocab tools appear.
+Then follow the README.zh.md that ships inside the installed package (desktop on Windows:
+%USERPROFILE%\.dsh\profiles\desktop\node_modules\dsh-increasing-my-english\README.zh.md) and the panel's
+Environment check card for the rest. Do everything that does not need my hands; stop only for clicks, logins,
+a restart, or approvals. Then reply with three short sections: what you finished, what only I can do (with the
+exact place to click), and one 10-minute reading task to start with. Do not delete or rewrite my data, do not
+send content anywhere except the Bailian ASR call and the plugin's own lookup, and never echo credentials.
 ```
 
-Prefer to do it by hand? The three steps below walk through the same setup.
+Prefer to do it by hand? The three steps below walk through the same setup. The repository's [detailed setup guide](https://github.com/LeeKai233/dsh-increasing-my-english/blob/main/AGENT_ONBOARDING.md) is extra material for people who can reach GitHub — it is not published with the npm package and is not needed to install the plugin.
 
 ## Get started in 3 steps
 
@@ -60,7 +64,7 @@ See the illustrated steps in [README.zh.md](README.zh.md#百炼-cli-安装与登
 | Installing the DSH plugin | The plugin page automatically picks the faster registry between `registry.npmjs.org` and `registry.npmmirror.com`. A freshly published package can take 5–10 minutes to reach npmmirror; if it is not found right after release, retry a few minutes later. |
 | Bailian CLI `bl` | Use the official Bailian China-site installer/docs (<https://bailian.console.aliyun.com/cli>), not third-party mirrors. |
 | poppler (PDF import) | Prefer `winget install -e --id oschwartz10612.Poppler`; if poppler already exists elsewhere, point `DSH_ENGLISH_PDFTOPPM` / `DSH_ENGLISH_PDFTOTEXT` at the existing `pdftoppm.exe` / `pdftotext.exe`. |
-| GitHub | Only developers need it (source, issues, release notes); installing the plugin and logging in the CLI never require direct GitHub access. |
+| GitHub | Only developers need it (source, issues, release notes); installing the plugin and logging in the CLI never require direct GitHub access. The setup prompt at the top does not fetch a GitHub guide either — it reads the `README.zh.md` shipped in the package plus the panel's **Environment check**, so the paragraph runs end to end on a restricted network. |
 
 ## Features
 
