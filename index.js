@@ -13,7 +13,15 @@ export const inject = ['tools', 'workingDirectory', 'webServer']
 
 export function apply(ctx) {
   const host = createHost(ctx)
-  ctx.effect(() => ctx.webServer.register({ kind: 'exact', path: API_PATH, handler: host.handleHttp }), 'english-practice: http api')
+  // DSH >= 0.3 gates WebServer routes by default. Keep the API on the authenticated
+  // DSH session (same-origin browser cookie / desktop dsh-app proxy); host/api.js
+  // still enforces its own loopback, header, Origin and live-session checks.
+  ctx.effect(() => ctx.webServer.register({
+    kind: 'exact',
+    path: API_PATH,
+    auth: 'required',
+    handler: host.handleHttp,
+  }), 'english-practice: http api')
   registerTools(ctx, host)
   ctx.effect(() => {
     host.startBackground()

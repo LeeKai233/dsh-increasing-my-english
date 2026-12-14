@@ -17,6 +17,7 @@ import { ACTION_NAMES, ACTION_TIMEOUT_MS, getRequestTimeoutMs } from '../host/ap
 function createStubContext(root) {
   const tools = new Map()
   const routes = new Map()
+  const routeOptions = new Map()
   const disposers = []
   const agents = new Map([['session-test', { id: 'session-test' }]])
   const llmCalls = []
@@ -34,9 +35,14 @@ function createStubContext(root) {
       },
     },
     webServer: {
-      register({ path, handler }) {
+      register(options) {
+        const { path, handler } = options
         routes.set(path, handler)
-        return () => routes.delete(path)
+        routeOptions.set(path, options)
+        return () => {
+          routes.delete(path)
+          routeOptions.delete(path)
+        }
       },
     },
     get(name) {
@@ -61,7 +67,7 @@ function createStubContext(root) {
       }
     },
   }
-  return { ctx, tools, routes, disposers, llmCalls }
+  return { ctx, tools, routes, routeOptions, disposers, llmCalls }
 }
 
 /** Keep the shared-library setting inside the test workspace, never the real DSH home. */
@@ -154,6 +160,9 @@ test('host integration over a stub context (no DSH process)', async (t) => {
   })
   const handler = stub.routes.get('/dsh-english/api')
   assert.equal(typeof handler, 'function')
+  const route = stub.routeOptions.get('/dsh-english/api')
+  assert.equal(route.kind, 'exact')
+  assert.equal(route.auth, 'required')
   assert.deepEqual([...stub.tools.keys()].sort(), ['english_transcribe', 'english_vocab'])
   assert.equal(stub.tools.get('english_transcribe').timeoutMs, 32 * 60 * 1000)
 

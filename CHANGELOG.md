@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **面向国内网络的 Agent 设置提示词**：README 开头的提示词不再指向 `raw.githubusercontent.com` 上的 `AGENT_ONBOARDING.*`（大陆网络通常打不开，这两个文件也不随 npm 包发布），改为让助手按插件包自带的 `README.zh.md` 与面板「环境自检」执行；插件安装固定为在「插件」页输入包名（插件页会自己在 npm 官方源与 npmmirror 之间选更快的源）。`AGENT_ONBOARDING.zh.md` / `AGENT_ONBOARDING.md` 增加「网络环境 / Network access」一节，写明不要抓 GitHub、npmmirror 对新包有 5–10 分钟延迟、百炼 CLI 走中国站；中英文 README 的「国内网络 / Mainland China network」表同步说明。
 
+### Fixed
+
+- **兼容 DSH 0.3.0-rc.1 的 WebServer 登录门禁**：`webServer.register` 显式声明 `auth: 'required'`，由同源登录 Cookie 或桌面 `dsh-app://app` 转发通过 DSH 鉴权（插件原有的回环、`x-english-practice`、Origin 与在线会话校验保留）。`/dsh-english/api` 的无凭据直连现在按 DSH 规则返回 401；客户端为 401 / 503 增加可读提示。版本号、`engines.dsh` 与数据格式均不变。
+
 ## [0.2.1] - 2026-11-13
 
 ### Added

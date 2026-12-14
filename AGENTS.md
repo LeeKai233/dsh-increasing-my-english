@@ -82,7 +82,7 @@ tests/              node --test（零依赖）
 ### HTTP
 
 `POST /dsh-english/api`，请求头 `content-type: application/json` + `x-english-practice: 1`。
-鉴权：仅回环地址 + `x-english-practice` 请求头 + 会话必须在线；请求带 `Origin` 时必须为本地来源（`127.0.0.1` / `localhost` / `::1`），不校验 `Host`。请求体上限 32MB（各 action 另有上限），网关超时默认 60s、`transcripts.import` 300s（覆盖 pdftoppm 180s + pdftotext 120s，客户端预算必须同步）、`vocab.analyze` 180s（单批多词 × 模型超时）、`graph.overview` 30s，限流 30 req/s（突发 60）。
+鉴权：`webServer.register` 显式声明 `auth: 'required'`（DSH 0.3 起 WebServer 路由默认即要求登录）。浏览器同源 fetch 自动携带 DSH 登录 Cookie；桌面端经 `dsh-app://app` 转发时由主进程注入 `dsh-desktop-session` Cookie。无 DSH 会话凭据的直连由 DSH 返回 401，认证服务不可用返回 503（两者都是非 JSON 的 HTTP 响应，客户端按 HTTP 状态码给出提示）。在通过 DSH 鉴权之后，插件网关仍逐项校验：仅回环地址 + `x-english-practice` 请求头 + 会话必须在线；请求带 `Origin` 时必须为本地来源（`127.0.0.1` / `localhost` / `::1`），不校验 `Host`。请求体上限 32MB（各 action 另有上限），网关超时默认 60s、`transcripts.import` 300s（覆盖 pdftoppm 180s + pdftotext 120s，客户端预算必须同步）、`vocab.analyze` 180s（单批多词 × 模型超时）、`graph.overview` 30s，限流 30 req/s（突发 60）。
 
 请求：`{ action: string, sessionId: string, payload: object }`
 
@@ -105,6 +105,8 @@ analysis/disabled
 recall/invalid recall/not-found
 library/invalid library/unavailable library/busy library/settings-failed
 ```
+
+客户端另用两个只用于本地化提示的 HTTP 状态兜底码：401 `http/unauthorized`、503 `http/unavailable`（由 DSH 鉴权层直接返回，不是插件 JSON 错误码）。
 
 ### actions
 

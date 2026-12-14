@@ -165,6 +165,22 @@ test('client.js zh / en i18n dictionaries have exactly the same keys', async () 
   }
 })
 
+test('client.js maps DSH WebServer auth denials to localized errors', async () => {
+  const client = await readText('client.js')
+  const statusMap = /const HTTP_STATUS_CODES = \{([\s\S]*?)\n\s*\}/.exec(client)?.[1] ?? ''
+  assert.match(statusMap, /\b401: 'http\/unauthorized'/)
+  assert.match(statusMap, /\b503: 'http\/unavailable'/)
+  const messageMap = /const ERROR_MESSAGE_KEYS = \{([\s\S]*?)\n\s*\}/.exec(client)?.[1] ?? ''
+  assert.match(messageMap, /'http\/unauthorized': 'error\.httpUnauthorized'/)
+  assert.match(messageMap, /'http\/unavailable': 'error\.httpUnavailable'/)
+  for (const dictionary of ['zh', 'en']) {
+    const keys = extractDictionary(client, dictionary)
+    for (const key of ['error.httpUnauthorized', 'error.httpUnavailable']) {
+      assert.ok(keys.includes(key), 'missing ' + dictionary + ' key: ' + key)
+    }
+  }
+})
+
 test('release metadata is consistent: package.json, whalepicks.json and CHANGELOG', async () => {
   const pkg = JSON.parse(await readText('package.json'))
   const manifest = JSON.parse(await readText('whalepicks.json'))

@@ -358,6 +358,8 @@ window.__ModuleLoader__.load({
       'error.httpBadJson': '请求格式无效',
       'error.httpTooLarge': '请求内容太大',
       'error.httpRateLimited': '操作太频繁，请稍后再试',
+      'error.httpUnauthorized': 'DSH 登录状态已失效，请刷新页面并重新登录 DSH 后重试',
+      'error.httpUnavailable': 'DSH 认证服务暂不可用，请稍后重试',
       'error.internal': '插件服务内部出错',
       'error.sessionUnavailable': '会话已离线，无法访问工作区',
       'error.actionUnknown': '插件版本不匹配（未知操作），请更新插件',
@@ -665,6 +667,8 @@ window.__ModuleLoader__.load({
       'error.httpBadJson': 'Invalid request payload',
       'error.httpTooLarge': 'The request payload is too large',
       'error.httpRateLimited': 'Too many requests — try again in a moment',
+      'error.httpUnauthorized': 'Your DSH sign-in has expired. Refresh the page or sign in to DSH again, then retry.',
+      'error.httpUnavailable': 'DSH authentication is temporarily unavailable. Try again shortly.',
       'error.internal': 'The plugin service hit an internal error',
       'error.sessionUnavailable': 'The session is offline, so the workspace is unavailable',
       'error.actionUnknown': 'Plugin version mismatch (unknown action). Please update the plugin.',
@@ -2184,6 +2188,8 @@ window.__ModuleLoader__.load({
       'http/bad-json': 'error.httpBadJson',
       'http/too-large': 'error.httpTooLarge',
       'http/rate-limited': 'error.httpRateLimited',
+      'http/unauthorized': 'error.httpUnauthorized',
+      'http/unavailable': 'error.httpUnavailable',
       'internal': 'error.internal',
       'session/unavailable': 'error.sessionUnavailable',
       'action/unknown': 'error.actionUnknown',
@@ -2217,10 +2223,12 @@ window.__ModuleLoader__.load({
       'library/settings-failed': 'error.librarySettingsFailed',
     }
     const HTTP_STATUS_CODES = {
+      401: 'http/unauthorized',
       403: 'http/forbidden',
       413: 'http/too-large',
       429: 'http/rate-limited',
       500: 'internal',
+      503: 'http/unavailable',
     }
 
     class ApiError extends Error {
